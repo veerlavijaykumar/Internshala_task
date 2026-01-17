@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare Support - NGO Healthcare Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="8" fill="#4F46E5"/>
+                    <path d="M20 10v20M10 20h20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span>HealthCare Support</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#volunteer" class="nav-link">Volunteer</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Empowering Communities Through Healthcare</h1>
+                <p class="hero-subtitle">Join us in making quality healthcare accessible to everyone. Get support, volunteer, or reach out to us.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('patient')">Get Support</button>
+                    <button class="btn btn-secondary" onclick="showSection('volunteer')">Become a Volunteer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Patient Support Form -->
+            <section id="patient-section" class="form-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Patient Support Request</h2>
+                        <p>Fill out this form to get healthcare support from our team</p>
+                    </div>
+                    <form id="patient-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-name">Full Name *</label>
+                                <input type="text" id="patient-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-age">Age *</label>
+                                <input type="number" id="patient-age" name="age" min="1" max="120" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-email">Email *</label>
+                                <input type="email" id="patient-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patient-phone">Phone Number *</label>
+                                <input type="tel" id="patient-phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patient-address">Address *</label>
+                            <input type="text" id="patient-address" name="address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="support-type">Type of Support Needed *</label>
+                                <select id="support-type" name="supportType" required>
+                                    <option value="">Select support type</option>
+                                    <option value="medical-consultation">Medical Consultation</option>
+                                    <option value="medicine-assistance">Medicine Assistance</option>
+                                    <option value="lab-tests">Laboratory Tests</option>
+                                    <option value="emergency-care">Emergency Care</option>
+                                    <option value="mental-health">Mental Health Support</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="urgency">Urgency Level *</label>
+                                <select id="urgency" name="urgency" required>
+                                    <option value="">Select urgency</option>
+                                    <option value="low">Low - Within a week</option>
+                                    <option value="medium">Medium - Within 2-3 days</option>
+                                    <option value="high">High - Within 24 hours</option>
+                                    <option value="critical">Critical - Immediate</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medical-history">Medical History / Current Condition *</label>
+                            <textarea id="medical-history" name="medicalHistory" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="financial-status">Financial Status</label>
+                            <select id="financial-status" name="financialStatus">
+                                <option value="">Select option</option>
+                                <option value="below-poverty">Below Poverty Line</option>
+                                <option value="low-income">Low Income</option>
+                                <option value="middle-income">Middle Income</option>
+                                <option value="prefer-not-say">Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Volunteer Registration Form -->
+            <section id="volunteer-section" class="form-section" style="display: none;">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Volunteer Registration</h2>
+                        <p>Join our team of dedicated volunteers making a difference</p>
+                    </div>
+                    <form id="volunteer-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vol-name">Full Name *</label>
+                                <input type="text" id="vol-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vol-age">Age *</label>
+                                <input type="number" id="vol-age" name="age" min="18" max="100" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vol-email">Email *</label>
+                                <input type="email" id="vol-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vol-phone">Phone Number *</label>
+                                <input type="tel" id="vol-phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vol-address">Address *</label>
+                            <input type="text" id="vol-address" name="address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profession">Profession *</label>
+                                <input type="text" id="profession" name="profession" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="education">Education Level *</label>
+                                <select id="education" name="education" required>
+                                    <option value="">Select education level</option>
+                                    <option value="high-school">High School</option>
+                                    <option value="undergraduate">Undergraduate</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="postgraduate">Postgraduate</option>
+                                    <option value="medical-professional">Medical Professional</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skills">Skills & Expertise *</label>
+                            <textarea id="skills" name="skills" rows="3" placeholder="e.g., First Aid, Counseling, Medical Knowledge, Administrative, etc." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="availability">Availability *</label>
+                            <select id="availability" name="availability" required>
+                                <option value="">Select availability</option>
+                                <option value="weekends">Weekends Only</option>
+                                <option value="weekdays">Weekdays</option>
+                                <option value="flexible">Flexible</option>
+                                <option value="full-time">Full Time</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivation">Why do you want to volunteer? *</label>
+                            <textarea id="motivation" name="motivation" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="background-check" required>
+                                <span>I agree to undergo a background verification check</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Register as Volunteer</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Contact Form -->
+            <section id="contact-section" class="form-section" style="display: none;">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Contact Us</h2>
+                        <p>Have questions? We're here to help</p>
+                    </div>
+                    <form id="contact-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Name *</label>
+                                <input type="text" id="contact-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email *</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="6" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot-container" class="chatbot-container">
+        <button id="chatbot-toggle" class="chatbot-toggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+        
+        <div id="chatbot-window" class="chatbot-window" style="display: none;">
+            <div class="chatbot-header">
+                <div>
+                    <h3>Healthcare Assistant</h3>
+                    <p class="chatbot-status">Online • AI-Powered</p>
+                </div>
+                <button id="chatbot-close" class="chatbot-close">&times;</button>
+            </div>
+            
+            <div id="chatbot-messages" class="chatbot-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! 👋 I'm your healthcare support assistant. I can help you with:</p>
+                        <ul>
+                            <li>General health information</li>
+                            <li>Appointment scheduling</li>
+                            <li>NGO services and programs</li>
+                            <li>Volunteer opportunities</li>
+                        </ul>
+                        <p>How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-quick-replies" id="quick-replies">
+                <button class="quick-reply" data-message="What services do you offer?">Our Services</button>
+                <button class="quick-reply" data-message="How can I get medical help?">Get Medical Help</button>
+                <button class="quick-reply" data-message="How do I volunteer?">Volunteer Info</button>
+                <button class="quick-reply" data-message="Emergency contact">Emergency</button>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input-field" placeholder="Type your message...">
+                <button id="chatbot-send" class="chatbot-send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
